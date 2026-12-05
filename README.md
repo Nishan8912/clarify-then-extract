@@ -100,6 +100,8 @@ python scripts/sample_qa.py results/llama3.1-8b-spec.json results/qwen2.5-7b-spe
   --output results/question-answer-sample.csv
 ```
 
+The generated CSV leaves `manual_ok` blank for a reviewer to mark.
+
 ## Experimental conditions
 
 | Condition | Description |
@@ -110,8 +112,10 @@ python scripts/sample_qa.py results/llama3.1-8b-spec.json results/qwen2.5-7b-spe
 | `proactive` | Ask an Ollama model to identify missing experiment, unit, filter, paper/site, and missing-value requirements. |
 
 The question stage receives the request and paper titles. For each question, a
-short model call classifies the requested hidden-requirement key (or `none`).
-A fixed template supplies only that key's answer; `none` receives “No
+short model call proposes the requested hidden-requirement key (or `none`). A
+conservative keyword check rejects proposed keys when the question does not
+explicitly request that requirement. The report logs both keys. A fixed
+template supplies only the accepted key's answer; `none` receives “No
 preference.” The spec inference stage sees the request and transcript without
 paper text. The raw extractor reads the request and paper text, then
 deterministic code applies the inferred filters, unit conversion, and policy
@@ -147,12 +151,16 @@ The evaluator reports:
 - exact task accuracy: all final rows match under compliance scoring;
 - mean questions per task;
 - unnecessary-question rate on `gap: false` tasks;
+- leak rate: the share of all questions for which the model proposed a
+  requirement key that the keyword check rejected;
 - requirement coverage for experiment, output unit, polymer filter, sampling
   site, and missing-value policy.
 
 The row metrics use micro-averaged precision and recall across tasks. Duplicate
 predictions cannot match the same gold row twice. Two null values match for the
 value criterion; the missing-value policy controls whether the row is present.
+The keyword check is a conservative diagnostic and answer guard, not a manual
+assessment of whether a question truly requested a requirement.
 
 ## Results
 
@@ -161,23 +169,26 @@ per model at temperature 0.7. Values are mean ± sample standard deviation
 across seeds. The prior end-to-end results are not comparable because the
 pipeline, scoring, and temperature changed.
 
-| Model | Condition | Spec accuracy | Experiment | Unit | Polymer | Site | Missing policy | Value F1 | Compliance F1 | Exact accuracy | Mean questions | Unnecessary rate | Coverage |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| llama3.1:8b | none | 0.617 ± 0.076 | 0.983 ± 0.029 | 0.700 ± 0.087 | 0.883 ± 0.029 | 0.950 ± 0.000 | 0.950 ± 0.000 | 0.754 ± 0.092 | 0.560 ± 0.035 | 0.483 ± 0.058 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
-| llama3.1:8b | rule | 0.717 ± 0.161 | 0.883 ± 0.029 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.800 ± 0.173 | 0.744 ± 0.062 | 0.744 ± 0.062 | 0.633 ± 0.058 | 2.100 ± 0.000 | 0.500 ± 0.000 | 0.367 ± 0.046 |
-| llama3.1:8b | plain | 0.667 ± 0.076 | 0.950 ± 0.000 | 0.800 ± 0.050 | 0.933 ± 0.029 | 0.917 ± 0.058 | 0.933 ± 0.029 | 0.767 ± 0.021 | 0.638 ± 0.089 | 0.500 ± 0.050 | 2.750 ± 0.132 | 1.000 ± 0.000 | 0.373 ± 0.031 |
-| llama3.1:8b | proactive | 0.467 ± 0.029 | 0.950 ± 0.050 | 0.733 ± 0.058 | 0.850 ± 0.050 | 0.850 ± 0.000 | 0.883 ± 0.029 | 0.676 ± 0.103 | 0.477 ± 0.053 | 0.367 ± 0.029 | 1.017 ± 0.551 | 0.167 ± 0.289 | 0.127 ± 0.061 |
-| qwen2.5:7b | none | 0.717 ± 0.058 | 0.900 ± 0.000 | 0.767 ± 0.058 | 0.983 ± 0.029 | 1.000 ± 0.000 | 0.950 ± 0.000 | 0.820 ± 0.038 | 0.706 ± 0.068 | 0.500 ± 0.087 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
-| qwen2.5:7b | rule | 0.850 ± 0.000 | 0.850 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.802 ± 0.013 | 0.802 ± 0.013 | 0.633 ± 0.029 | 2.100 ± 0.000 | 0.500 ± 0.000 | 0.420 ± 0.000 |
-| qwen2.5:7b | plain | 0.667 ± 0.076 | 0.850 ± 0.000 | 0.767 ± 0.076 | 0.900 ± 0.087 | 1.000 ± 0.000 | 0.950 ± 0.000 | 0.774 ± 0.022 | 0.705 ± 0.030 | 0.483 ± 0.058 | 2.000 ± 0.132 | 1.000 ± 0.000 | 0.237 ± 0.023 |
-| qwen2.5:7b | proactive | 0.650 ± 0.050 | 0.900 ± 0.050 | 0.967 ± 0.058 | 0.900 ± 0.050 | 0.917 ± 0.029 | 0.933 ± 0.029 | 0.773 ± 0.042 | 0.763 ± 0.058 | 0.533 ± 0.029 | 2.867 ± 0.058 | 1.000 ± 0.000 | 0.490 ± 0.026 |
+| Model | Condition | Spec accuracy | Experiment | Unit | Polymer | Site | Missing policy | Value F1 | Compliance F1 | Exact accuracy | Mean questions | Unnecessary rate | Coverage | Leak rate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| llama3.1:8b | none | 0.617 ± 0.076 | 0.983 ± 0.029 | 0.700 ± 0.087 | 0.883 ± 0.029 | 0.950 ± 0.000 | 0.950 ± 0.000 | 0.754 ± 0.092 | 0.560 ± 0.035 | 0.483 ± 0.058 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| llama3.1:8b | rule | 0.883 ± 0.029 | 0.900 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.983 ± 0.029 | 1.000 ± 0.000 | 0.772 ± 0.031 | 0.772 ± 0.031 | 0.667 ± 0.058 | 2.100 ± 0.000 | 0.500 ± 0.000 | 0.390 ± 0.052 | 0.000 ± 0.000 |
+| llama3.1:8b | plain | 0.650 ± 0.050 | 0.867 ± 0.029 | 0.767 ± 0.029 | 0.967 ± 0.029 | 0.950 ± 0.000 | 0.917 ± 0.029 | 0.726 ± 0.089 | 0.624 ± 0.117 | 0.517 ± 0.126 | 2.750 ± 0.132 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.447 ± 0.107 |
+| llama3.1:8b | proactive | 0.467 ± 0.058 | 0.883 ± 0.126 | 0.733 ± 0.058 | 0.817 ± 0.076 | 0.883 ± 0.029 | 0.933 ± 0.029 | 0.630 ± 0.143 | 0.457 ± 0.068 | 0.350 ± 0.050 | 1.017 ± 0.551 | 0.167 ± 0.289 | 0.043 ± 0.012 | 0.368 ± 0.166 |
+| qwen2.5:7b | none | 0.717 ± 0.058 | 0.900 ± 0.000 | 0.767 ± 0.058 | 0.983 ± 0.029 | 1.000 ± 0.000 | 0.950 ± 0.000 | 0.820 ± 0.038 | 0.706 ± 0.068 | 0.500 ± 0.087 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| qwen2.5:7b | rule | 0.850 ± 0.000 | 0.850 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.802 ± 0.013 | 0.802 ± 0.013 | 0.633 ± 0.029 | 2.100 ± 0.000 | 0.500 ± 0.000 | 0.420 ± 0.000 | 0.000 ± 0.000 |
+| qwen2.5:7b | plain | 0.650 ± 0.087 | 0.850 ± 0.000 | 0.767 ± 0.029 | 0.900 ± 0.087 | 0.983 ± 0.029 | 0.950 ± 0.000 | 0.774 ± 0.022 | 0.705 ± 0.030 | 0.483 ± 0.058 | 2.000 ± 0.132 | 1.000 ± 0.000 | 0.017 ± 0.012 | 0.343 ± 0.032 |
+| qwen2.5:7b | proactive | 0.533 ± 0.029 | 0.850 ± 0.000 | 0.767 ± 0.029 | 0.883 ± 0.076 | 0.900 ± 0.050 | 0.933 ± 0.029 | 0.744 ± 0.054 | 0.673 ± 0.042 | 0.417 ± 0.029 | 2.867 ± 0.058 | 1.000 ± 0.000 | 0.123 ± 0.006 | 0.454 ± 0.026 |
 
 The `rule` condition had the highest mean exact accuracy for both models
-(0.633). Clarification effects were mixed for the other conditions. On the four
-fully specified (`gap: false`) tasks, `plain` asked at least one unnecessary
-question every time for both models. `Rule` did so half the time; `proactive`
-did so on 0.167 of llama runs and all qwen runs. These rates use 12 runs per
-model and condition (four tasks × three seeds).
+(0.667 for llama and 0.633 for qwen). `Plain` and `proactive` did not consistently
+improve exact accuracy over `none`. The model proposed unsupported requirement
+keys for 0.343–0.454 of qwen questions and 0.368–0.447 of llama questions in
+the two LLM question conditions; the guard returned `none` for those proposals.
+On the four fully specified (`gap: false`) tasks, `plain` asked at least one
+unnecessary question every time for both models. `Rule` did so half the time;
+`proactive` did so on 0.167 of llama runs and all qwen runs. These rates use 12
+runs per model and condition (four tasks × three seeds).
 
 ## Testing
 
@@ -219,9 +230,10 @@ scripts/sample_qa.py     manual question/answer audit sample
 - The papers are synthetic and do not replace a licensed scientific corpus.
 - The benchmark contains only 20 tasks.
 - The simulated user knows the hidden requirements.
-- Question classification is imperfect. The 30-pair audit sample includes
-  format and paper-content questions classified as output-unit questions;
-  those answers can reveal a requirement the question did not ask for.
+- Question classification is imperfect. The guard blocks model proposals that
+  fail its keyword check, but the check can also reject useful questions or
+  accept questions that merely resemble a request for a requirement. The
+  30-pair sample is provided for manual review.
 - Results depend on the local model, Ollama version, prompts, and hardware.
 - The project does not yet implement PDF parsing, retrieval, citation grounding,
   human evaluation, or an LLM judge for question coverage.

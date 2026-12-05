@@ -18,6 +18,7 @@ SUMMARY_METRICS = (
     ("mean_questions", "mean questions"),
     ("unnecessary_question_rate", "unnecessary-question rate"),
     ("requirement_coverage", "coverage"),
+    ("leak_rate", "leak rate"),
 )
 
 
@@ -136,8 +137,8 @@ def _format_mean_std(summary: dict[str, Any], metric: str) -> str:
 
 def summarize(paths: list[Path]) -> str:
     lines = [
-        "| model | condition | spec acc | experiment | unit | polymer | site | missing | value F1 | compliance F1 | exact acc | mean questions | unnecessary-question rate | coverage |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| model | condition | spec acc | experiment | unit | polymer | site | missing | value F1 | compliance F1 | exact acc | mean questions | unnecessary-question rate | coverage | leak rate |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for path in paths:
         report = json.loads(path.read_text(encoding="utf-8"))
@@ -158,6 +159,7 @@ def summarize(paths: list[Path]) -> str:
                         _format_mean_std(summary, "mean_questions"),
                         _format_mean_std(summary, "unnecessary_question_rate"),
                         _format_mean_std(summary, "requirement_coverage"),
+                        _format_mean_std(summary, "leak_rate"),
                     ]
                 )
                 + " |"

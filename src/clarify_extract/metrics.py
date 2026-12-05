@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from math import sqrt
+import re
 from typing import Any, Iterable
 
 SPEC_KEYS = ("experiment", "output_unit", "polymer_filter", "sampling_site_filter", "missing_value_policy")
@@ -12,6 +13,36 @@ UNIT_NAMES = {"micrometer": "µm", "micrometers": "µm", "micrometre": "µm", "m
               "nanometre": "nm", "nanometres": "nm", "millimeter": "mm", "millimeters": "mm",
               "millimetre": "mm", "millimetres": "mm", "nm": "nm", "mm": "mm"}
 FACTORS = {"nm": 1.0, "µm": 1000.0, "mm": 1000000.0}
+
+# An independent, conservative audit of whether a question mentions a request
+# for a requirement. This is a diagnostic, not a human judgment of intent.
+QUESTION_PATTERNS = {
+    "experiment": (r"\b(?:which|what)\b.{0,40}\b(?:experiment|condition)\b.{0,50}\b(?:should i|should we|do you want|would you|to use|use for)\b",
+                   r"\b(?:should i|should we|do you want|would you|please choose|prefer)\b.{0,50}\b(?:experiment|condition|aging|recovery)\b"),
+    "output_unit": (r"\bwhich\s+(?:output\s+)?units?\s*\?",
+                    r"\b(?:which|what)\s+(?:output\s+)?units?\b.{0,50}\b(?:should i|should we|do you|would you|to use|to report)\b",
+                    r"\b(?:should i|should we|do you want|would you|please choose|prefer)\b.{0,60}\b(?:units?|nm|um|µm|μm|mm|nanomet\w*|micromet\w*|millimet\w*)\b",
+                    r"\b(?:report|convert|express)\b.{0,35}\b(?:sizes? )?in\b.{0,10}\b(?:nm|um|µm|μm|mm|nanomet\w*|micromet\w*|millimet\w*)\b"),
+    "polymer_filter": (r"\b(?:which|what)\b.{0,40}\bpolymers?\b.{0,50}\b(?:include|exclude|restrict|filter|only|all|choose|select|use)\b",
+                       r"\b(?:include|exclude|restrict|filter|only|all)\b.{0,50}\bpolymers?\b"),
+    "sampling_site_filter": (r"\b(?:which|what)\b.{0,40}\b(?:sampling )?sites?\b.{0,50}\b(?:include|exclude|restrict|filter|only|all|choose|select|use)\b",
+                             r"\b(?:include|exclude|restrict|filter|only|all)\b.{0,50}\b(?:sampling )?sites?\b"),
+    "missing_value_policy": (r"\b(?:should i|should we|do you want|would you|how should|how to|policy)\b.{0,100}\b(?:missing|null|unreported|unavailable)\b",
+                             r"\b(?:missing|null|unreported|unavailable)\b.{0,70}\b(?:should i|should we|do you want|would you|omit|include|keep|handle|policy|exclude|drop)\b"),
+}
+
+
+def question_mentions_requirement(question: str, key: str) -> bool:
+    if key not in QUESTION_PATTERNS:
+        return False
+    text = question.casefold()
+    return any(re.search(pattern, text) for pattern in QUESTION_PATTERNS[key])
+
+
+def leak_count(classifications: list[dict[str, str]]) -> int:
+    return sum((key := item.get("model_requirement_key", item["requirement_key"])) != "none"
+               and not question_mentions_requirement(item["question"], key)
+               for item in classifications)
 
 
 def normalize_polymer(value: Any) -> str | None:
@@ -117,8 +148,10 @@ def score_task(task: Any, predicted: list[dict[str, Any]], gold: list[dict[str, 
     value = row_scores(predicted, gold, compliance=False)
     compliance = row_scores(predicted, gold, compliance=True)
     coverage = requirement_coverage(questions, task.hidden.keys(), classifications)
+    leaks = leak_count(classifications or [])
     return {"exact_correct": exact_task_correct(predicted, gold), "value": value, "compliance": compliance,
             "spec": spec_scores(inferred_spec or {}, task.hidden), "question_count": len(questions),
+            "leak_count": leaks,
             "unnecessary_question": not task.gap and bool(questions), "coverage": coverage,
             "coverage_rate": sum(coverage.values()) / len(coverage)}
 
@@ -139,6 +172,8 @@ def aggregate_scores(records: list[dict[str, Any]]) -> dict[str, Any]:
             "spec_accuracy": sum(r["scores"]["spec"]["overall"] for r in records) / n,
             "spec_field_accuracy": {key: sum(r["scores"]["spec"]["fields"][key] for r in records) / n for key in SPEC_KEYS},
             "mean_questions": sum(r["scores"]["question_count"] for r in records) / n,
+            "leak_rate": sum(r["scores"]["leak_count"] for r in records)
+            / max(1, sum(r["scores"]["question_count"] for r in records)),
             "unnecessary_question_rate": sum(r["scores"]["unnecessary_question"] for r in records) / max(1, sum(not r["gap"] for r in records)),
             "requirement_coverage": sum(r["scores"]["coverage_rate"] for r in records) / n}
 

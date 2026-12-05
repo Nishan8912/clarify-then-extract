@@ -17,12 +17,14 @@ def sample(paths: list[Path], output: Path, count: int = 30, seed: int = 0) -> i
                     for item in record.get("question_classifications", []):
                         pairs.append({"model": report.get("model"), "condition": condition,
                                       "seed": run["seed"], "task_id": record["task_id"],
-                                      "question": item["question"], "requirement_key": item["requirement_key"],
-                                      "answer": item["answer"]})
+                                      "question": item["question"],
+                                      "model_requirement_key": item.get("model_requirement_key", item["requirement_key"]),
+                                      "requirement_key": item["requirement_key"],
+                                      "answer": item["answer"], "manual_ok": ""})
     selected = random.Random(seed).sample(pairs, min(count, len(pairs)))
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=("model", "condition", "seed", "task_id", "question", "requirement_key", "answer"))
+        writer = csv.DictWriter(handle, fieldnames=("model", "condition", "seed", "task_id", "question", "model_requirement_key", "requirement_key", "answer", "manual_ok"), lineterminator="\n")
         writer.writeheader()
         writer.writerows(selected)
     return len(selected)

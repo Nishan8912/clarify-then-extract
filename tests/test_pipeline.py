@@ -1,7 +1,8 @@
 from clarify_extract.dataset import apply_spec, gold_rows, load_papers, load_tasks
 from clarify_extract.graph import CONDITIONS, ClarifyExtractAgent
 from clarify_extract.metrics import (exact_task_correct, normalize_polymer, normalize_unit,
-                                     row_scores, score_task, spec_scores)
+                                     row_scores, score_task, spec_scores, question_mentions_requirement,
+                                     leak_count, aggregate_scores)
 from clarify_extract.cli import evaluate
 
 
@@ -78,6 +79,9 @@ def test_fake_client_templating_and_stage_isolation():
     assert result.user_answers == ["Report particle sizes in µm.", "No preference."]
     assert result.question_classifications[1]["requirement_key"] == "none"
     assert len(client.calls) == 5  # question, two classifications, spec, raw
+    assert "What output format (tables, graphs)? -> none" in client.calls[1][0]
+    assert "Are these polymers compared in the same run? -> none" in client.calls[1][0]
+    assert "Are there specific data missing from the papers? -> none" in client.calls[1][0]
     assert all(call[3] == 0.7 for call in client.calls)
     assert "Papers:" not in client.calls[3][1]
     assert "hidden" not in client.calls[2][1]
@@ -105,3 +109,47 @@ def test_e2e_pipeline_remains_available():
     assert len(client.calls) == 2  # spec inference, then direct extraction
     assert "directly" in client.calls[-1][0]
     assert result.raw_extraction == []
+
+
+def test_strict_question_examples_and_leak_rate():
+    negatives = ("What output format (tables, graphs)?",
+                 "Are these polymers compared in the same run?",
+                 "Are there specific data missing from the papers?",
+                 "What methods did these studies use?")
+    assert all(not any(question_mentions_requirement(q, key) for key in (
+        "experiment", "output_unit", "polymer_filter", "sampling_site_filter", "missing_value_policy"))
+        for q in negatives)
+    positives = (("Which experiment or condition should I use?", "experiment"),
+                 ("Which unit should I use for particle size?", "output_unit"),
+                 ("Which polymer should I include?", "polymer_filter"),
+                 ("Which sampling site should I include?", "sampling_site_filter"),
+                 ("Should I omit rows with missing values?", "missing_value_policy"))
+    assert all(question_mentions_requirement(q, key) for q, key in positives)
+    task = load_tasks()[0]
+    agent = ClarifyExtractAgent("offline")
+    state = {"task": task, "seed": 0, "temperature": 0.7}
+    assert all(agent._classify(state, q) == "none" for q in negatives)
+    assert all(agent._classify(state, q) == key for q, key in positives)
+    classification = [{"question": negatives[0], "requirement_key": "output_unit"},
+                      {"question": positives[1][0], "requirement_key": "output_unit"}]
+    assert leak_count(classification) == 1
+    scores = score_task(task, [], gold_rows(task, load_papers()),
+                        [item["question"] for item in classification], task.hidden, classification)
+    assert scores["leak_count"] == 1
+    assert aggregate_scores([{"scores": scores, "gap": task.gap}])["leak_rate"] == 0.5
+
+
+def test_simulated_user_blocks_model_key_without_explicit_request():
+    class MisclassifyingClient(FakeClient):
+        def chat_json(self, system, user, *, seed=None, temperature=0.0):
+            return {"requirement_key": "output_unit"}
+
+    task = load_tasks()[0]
+    question = "What output format (tables, graphs)?"
+    state = {"task": task, "seed": 0, "temperature": 0.7, "questions": [question]}
+    result = ClarifyExtractAgent("ollama", MisclassifyingClient())._user(state)
+    item = result["question_classifications"][0]
+    assert item["model_requirement_key"] == "output_unit"
+    assert item["requirement_key"] == "none"
+    assert result["user_answers"] == ["No preference."]
+    assert leak_count(result["question_classifications"]) == 1

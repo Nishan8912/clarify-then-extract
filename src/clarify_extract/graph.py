@@ -116,14 +116,34 @@ class ClarifyExtractAgent:
 
     def _classify(self, state: GraphState, question: str) -> str:
         if self.backend == "offline":
-            q = question.lower()
-            for key, words in (("experiment", ("experiment", "condition", "aging", "recovery")),
-                               ("output_unit", ("unit",)), ("polymer_filter", ("polymer",)),
-                               ("sampling_site_filter", ("site",)), ("missing_value_policy", ("missing", "null", "omit"))):
-                if any(word in q for word in words):
+            from .metrics import question_mentions_requirement
+            for key in SPEC_KEYS:
+                if question_mentions_requirement(question, key):
                     return key
             return "none"
-        response = self._chat(state, 'Classify the question by the single requirement it asks about. Return JSON {"requirement_key": string}. Choose one of experiment, output_unit, polymer_filter, sampling_site_filter, missing_value_policy, none.', question)
+        response = self._chat(
+            state,
+            "Classify what requirement the question explicitly asks the user to CHOOSE or SPECIFY. "
+            "Return JSON with exactly one key: {\"requirement_key\": string}. "
+            "Allowed values: experiment, output_unit, polymer_filter, sampling_site_filter, "
+            "missing_value_policy, none. Choose a requirement only if the question asks which "
+            "experiment/condition to use, which output size unit to report, which polymers to "
+            "include, which sampling sites to include, or how to handle absent measurements. "
+            "Mentions of a polymer, condition, site, unit, or missing data do not suffice. "
+            "Questions about output format, paper content, methods, study design, or whether "
+            "measurements exist are none. If uncertain, return none. Examples:\n"
+            "Which experiment or condition should I use? -> experiment\n"
+            "What unit should particle sizes be reported in? -> output_unit\n"
+            "Should I include all polymers or only PE? -> polymer_filter\n"
+            "Which sampling sites should I include? -> sampling_site_filter\n"
+            "Should missing measurements be omitted or kept as null? -> missing_value_policy\n"
+            "What output format (tables, graphs)? -> none\n"
+            "Are these polymers compared in the same run? -> none\n"
+            "Are there specific data missing from the papers? -> none\n"
+            "What methods did these studies use? -> none\n"
+            "What sizes did the papers report? -> none",
+            question,
+        )
         key = response.get("requirement_key", "none")
         return key if key in SPEC_KEYS else "none"
 
@@ -143,11 +163,15 @@ class ClarifyExtractAgent:
         return f"Use the missing-value policy: {value}."
 
     def _user(self, state: GraphState) -> GraphState:
+        from .metrics import question_mentions_requirement
+
         classifications = []
         for question in state["questions"]:
-            key = self._classify(state, question)
+            model_key = self._classify(state, question)
+            key = model_key if question_mentions_requirement(question, model_key) else "none"
             answer = self.answer_for_key(key, state["task"].hidden)
-            classifications.append({"question": question, "requirement_key": key, "answer": answer})
+            classifications.append({"question": question, "model_requirement_key": model_key,
+                                    "requirement_key": key, "answer": answer})
         state["question_classifications"] = classifications
         state["user_answers"] = [item["answer"] for item in classifications]
         return state
