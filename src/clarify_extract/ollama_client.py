@@ -17,12 +17,22 @@ class OllamaClient:
         self.model = model or os.getenv("OLLAMA_MODEL", "llama3.1:8b")
         self.timeout = timeout
 
-    def chat_json(self, system: str, user: str) -> Any:
+    def chat_json(
+        self,
+        system: str,
+        user: str,
+        *,
+        seed: int | None = None,
+        temperature: float = 0.0,
+    ) -> Any:
+        options: dict[str, Any] = {"temperature": temperature}
+        if seed is not None:
+            options["seed"] = seed
         payload = {
             "model": self.model,
             "stream": False,
             "format": "json",
-            "options": {"temperature": 0},
+            "options": options,
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},

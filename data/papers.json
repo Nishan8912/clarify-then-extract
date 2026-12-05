@@ -1,0 +1,135 @@
+[
+  {
+    "paper_id": "P01",
+    "title": "Polyethylene fragments in an urban river reach",
+    "polymer_type": "PE",
+    "sampling_site": "river",
+    "text": "Water and bank sediment were collected from an urban river reach in spring. FTIR identified polyethylene fragments in the retained material. Digestion and recovery gave a median particle size of 0.18 mm; the 25 mm filter pore size and 500 g sediment mass were procedural details. After accelerated aging at 60 °C for 48 h, the reported median was 920 nm.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 0.18, "unit": "mm"},
+      {"experiment": "accelerated aging", "particle_size": 920, "unit": "nm"}
+    ]
+  },
+  {
+    "paper_id": "P02",
+    "title": "Polypropylene particles across a temperate lake",
+    "polymer_type": "PP",
+    "sampling_site": "lake",
+    "text": "Surface water was sampled at three stations in a temperate lake and filtered within six hours. Spectral matching assigned the dominant polymer as polypropylene. The digestion/recovery experiment reported 75 µm particles, while a 0.45 µm membrane and a 2 L sample volume were not particle-size results. Accelerated aging reduced the reported size to 0.64 µm.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 75, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": 0.64, "unit": "µm"}
+    ]
+  },
+  {
+    "paper_id": "P03",
+    "title": "Polystyrene in coastal sand after storm events",
+    "polymer_type": "PS",
+    "sampling_site": "coastal sand",
+    "text": "Intertidal sand was collected above the wrack line after two storms. The isolated particles were predominantly polystyrene, with a 10 g subsample used for spectroscopy. Table 2: PS | 0.21 mm | recovered. The accelerated-aging arm reported 1200 nm particles; the 150 °C furnace setting was an exposure condition, not a size measurement.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 0.21, "unit": "mm"},
+      {"experiment": "accelerated aging", "particle_size": 1200, "unit": "nm"}
+    ]
+  },
+  {
+    "paper_id": "P04",
+    "title": "Polyester fragments in treated wastewater",
+    "polymer_type": "PET",
+    "sampling_site": "wastewater",
+    "text": "Influent and final-effluent samples were collected at a municipal wastewater plant. Raman spectra indicated polyethylene terephthalate in the retained fragments. Digestion/recovery produced a median size of 90 µm, using a 47 mm filter and a 100 mL aliquot. The authors did not report a particle-size value for the accelerated-aging experiment.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 90, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": null, "unit": null}
+    ]
+  },
+  {
+    "paper_id": "P05",
+    "title": "Polyvinyl chloride in amended agricultural soil",
+    "polymer_type": "PVC",
+    "sampling_site": "soil",
+    "text": "Topsoil receiving compost amendments was collected from four agricultural plots. PVC was identified by infrared spectra and chlorine content. The recovery experiment reported particles of 160 µm; the 1.2 kg soil sample mass and 24 h digestion time are not size values. Accelerated aging reported 0.98 µm after 72 h.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 160, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": 0.98, "unit": "µm"}
+    ]
+  },
+  {
+    "paper_id": "P06",
+    "title": "Polyamide fibers in a river sediment transect",
+    "polymer_type": "PA",
+    "sampling_site": "river",
+    "text": "Sediment cores were taken along a river transect downstream of a textile district. Polyamide fibers were confirmed by micro-FTIR. Digestion/recovery yielded a median particle size of 45 µm, although the sieve stack included a 63 µm mesh. The accelerated-aging treatment produced a 310 nm median.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 45, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": 310, "unit": "nm"}
+    ]
+  },
+  {
+    "paper_id": "P07",
+    "title": "Weathered polyethylene on a sea beach",
+    "polymer_type": "PE",
+    "sampling_site": "coastal sand",
+    "text": "Beach sand was collected from a high-tide line on a wave-exposed coast. Most confirmed fragments were polyethylene, and the study emphasized weathering rather than abundance. Recovery measurements were not reported because the digestion blank failed. The accelerated-aging experiment reported 1.50 µm particles after UV exposure; the 365 nm lamp wavelength is an instrument setting.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": null, "unit": null},
+      {"experiment": "accelerated aging", "particle_size": 1.5, "unit": "µm"}
+    ]
+  },
+  {
+    "paper_id": "P08",
+    "title": "Polypropylene in a wastewater polishing step",
+    "polymer_type": "PP",
+    "sampling_site": "wastewater",
+    "text": "Samples were collected before and after a tertiary wastewater polishing step. Polypropylene was the most frequently assigned polymer in the particle subset. Table 3: PP | 60 µm | recovered. A separate accelerated-aging run reported 430 nm; the 15 min centrifugation step and 5 L intake volume were not particle sizes.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 60, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": 430, "unit": "nm"}
+    ]
+  },
+  {
+    "paper_id": "P09",
+    "title": "Polystyrene transport in a lake-to-estuary gradient",
+    "polymer_type": "PS",
+    "sampling_site": "lake",
+    "text": "The lake station was sampled before the water entered an estuary. Polystyrene beads were separated from organic matter and confirmed spectroscopically. Digestion/recovery gave 0.18 mm particles, with a 0.7 mm coring diameter noted separately. Accelerated aging yielded 1100 nm particles.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 0.18, "unit": "mm"},
+      {"experiment": "accelerated aging", "particle_size": 1100, "unit": "nm"}
+    ]
+  },
+  {
+    "paper_id": "P10",
+    "title": "Polyester in roadside agricultural soil",
+    "polymer_type": "PET",
+    "sampling_site": "soil",
+    "text": "Soil was collected from fields adjacent to a road and sieved before analysis. PET fragments were identified by Raman spectroscopy. The digestion/recovery median was 130 µm, while the 2 mm sieve opening describes pre-treatment. Accelerated aging produced 0.76 µm particles.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 130, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": 0.76, "unit": "µm"}
+    ]
+  },
+  {
+    "paper_id": "P11",
+    "title": "PVC debris in a lowland river",
+    "polymer_type": "PVC",
+    "sampling_site": "river",
+    "text": "Suspended solids were collected from a lowland river near a manufacturing corridor. PVC was assigned after FTIR screening and density confirmation. Table 2: PVC | 0.12 mm | recovered; the reported sample mass was 250 mg. Accelerated aging yielded 840 nm particles after a 48 h exposure.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 0.12, "unit": "mm"},
+      {"experiment": "accelerated aging", "particle_size": 840, "unit": "nm"}
+    ]
+  },
+  {
+    "paper_id": "P12",
+    "title": "Polyamide fragments in beach wrack",
+    "polymer_type": "PA",
+    "sampling_site": "coastal sand",
+    "text": "Beach wrack and adjacent sand were sampled at a sheltered coastal site. Polyamide fragments were detected in the sand fraction. Digestion/recovery reported a median of 55 µm; the authors did not report an accelerated-aging size because the exposure chamber was unavailable. A 30 °C drying step should not be interpreted as an aging experiment.",
+    "measurements": [
+      {"experiment": "digestion/recovery", "particle_size": 55, "unit": "µm"},
+      {"experiment": "accelerated aging", "particle_size": null, "unit": null}
+    ]
+  }
+]
+

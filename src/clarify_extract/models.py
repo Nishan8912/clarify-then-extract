@@ -7,9 +7,8 @@ from typing import Any
 @dataclass(frozen=True)
 class Measurement:
     experiment: str
-    polymer_type: str
-    particle_size: float
-    unit: str
+    particle_size: float | None
+    unit: str | None
 
 
 @dataclass(frozen=True)
@@ -17,34 +16,32 @@ class Paper:
     paper_id: str
     title: str
     text: str
+    polymer_type: str
+    sampling_site: str
     measurements: tuple[Measurement, ...]
 
 
 @dataclass(frozen=True)
 class Task:
     task_id: str
-    request: str
     paper_ids: tuple[str, ...]
-    hidden_experiment: str
-    hidden_unit: str
-    hidden_granularity: str = "one row per paper"
+    request: str
+    hidden: dict[str, Any]
+    gap: bool
 
     @property
-    def hidden_answers(self) -> dict[str, str]:
-        return {
-            "experiment": self.hidden_experiment,
-            "unit": self.hidden_unit,
-            "granularity": self.hidden_granularity,
-        }
+    def hidden_answers(self) -> dict[str, Any]:
+        return self.hidden
 
 
 @dataclass
 class AgentResult:
     task_id: str
+    condition: str
+    seed: int
     questions: list[str] = field(default_factory=list)
     user_answers: list[str] = field(default_factory=list)
     extraction: list[dict[str, Any]] = field(default_factory=list)
-    clarified: bool = False
     backend: str = "offline"
 
     def as_dict(self) -> dict[str, Any]:

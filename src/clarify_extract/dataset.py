@@ -1,64 +1,147 @@
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
+from typing import Any
+
 from .models import Measurement, Paper, Task
 
 
-_PAPER_SPECS = [
-    ("MP-001", "River sediment survey", "PE", 120, 850),
-    ("MP-002", "Wastewater treatment comparison", "PP", 75, 640),
-    ("MP-003", "Coastal sand spectroscopy", "PS", 210, 1200),
-    ("MP-004", "Lake water filtration study", "PET", 90, 500),
-    ("MP-005", "Stormwater runoff analysis", "PVC", 160, 980),
-    ("MP-006", "Agricultural soil amendment study", "PA", 45, 310),
-    ("MP-007", "Sea-surface microlitter survey", "PE", 300, 1500),
-    ("MP-008", "Drinking-water exposure study", "PP", 60, 430),
-    ("MP-009", "Estuary transport experiment", "PS", 180, 1100),
-    ("MP-010", "Urban dust characterization", "PET", 130, 760),
-]
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+UNIT_FACTORS_TO_NM = {"nm": 1.0, "µm": 1_000.0, "um": 1_000.0, "mm": 1_000_000.0}
 
 
-def make_papers() -> list[Paper]:
+def _read_json(filename: str) -> list[dict[str, Any]]:
+    with (DATA_DIR / filename).open(encoding="utf-8") as handle:
+        value = json.load(handle)
+    if not isinstance(value, list):
+        raise ValueError(f"{filename} must contain a JSON list")
+    return value
+
+
+def load_papers() -> list[Paper]:
     papers: list[Paper] = []
-    for paper_id, title, polymer, recovery_size, aging_size in _PAPER_SPECS:
-        measurements = (
-            Measurement("digestion/recovery", polymer, recovery_size, "µm"),
-            Measurement("accelerated aging", polymer, aging_size, "nm"),
+    for raw in _read_json("papers.json"):
+        measurements = tuple(
+            Measurement(
+                experiment=str(item["experiment"]),
+                particle_size=item.get("particle_size"),
+                unit=item.get("unit"),
+            )
+            for item in raw["measurements"]
         )
-        text = (
-            f"{paper_id}: {title}. Fourier-transform infrared spectroscopy identified "
-            f"polymer {polymer}. In the digestion/recovery experiment, the reported "
-            f"particle size was {recovery_size} µm. In a separate accelerated aging "
-            f"experiment, the reported particle size was {aging_size} nm."
+        papers.append(
+            Paper(
+                paper_id=str(raw["paper_id"]),
+                title=str(raw["title"]),
+                text=str(raw["text"]),
+                polymer_type=str(raw["polymer_type"]),
+                sampling_site=str(raw["sampling_site"]),
+                measurements=measurements,
+            )
         )
-        papers.append(Paper(paper_id, title, text, measurements))
+    validate_papers(papers)
     return papers
 
 
-def make_tasks() -> list[Task]:
-    paper_ids = tuple(item[0] for item in _PAPER_SPECS)
-    tasks: list[Task] = []
-    for index, experiment in enumerate(("digestion/recovery", "accelerated aging"), start=1):
-        unit = "µm" if experiment == "digestion/recovery" else "nm"
-        phrase = "" if experiment == "digestion/recovery" else " after accelerated aging"
-        for paper_index in range(10):
-            task_number = index * 10 + paper_index - 9
-            tasks.append(
-                Task(
-                    task_id=f"T{task_number:02d}",
-                    request=(
-                        "Extract polymer type and particle size from these ten microplastics "
-                        f"papers{phrase}. Return one row per paper."
-                    ),
-                    paper_ids=paper_ids,
-                    hidden_experiment=experiment,
-                    hidden_unit=unit,
-                )
-            )
+def load_tasks() -> list[Task]:
+    tasks = [
+        Task(
+            task_id=str(raw["task_id"]),
+            paper_ids=tuple(str(item) for item in raw["paper_ids"]),
+            request=str(raw["request"]),
+            hidden=dict(raw["hidden"]),
+            gap=bool(raw["gap"]),
+        )
+        for raw in _read_json("tasks.json")
+    ]
+    validate_tasks(tasks, load_papers())
     return tasks
 
 
+def validate_papers(papers: list[Paper]) -> None:
+    if not 12 <= len(papers) <= 15:
+        raise ValueError(f"expected 12–15 papers, got {len(papers)}")
+    ids = [paper.paper_id for paper in papers]
+    if len(ids) != len(set(ids)):
+        raise ValueError("paper IDs must be unique")
+    for paper in papers:
+        sentences = [sentence for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", paper.text) if sentence.strip()]
+        if not 3 <= len(sentences) <= 5:
+            raise ValueError(f"{paper.paper_id} text must contain 3–5 sentences")
+        if not paper.measurements:
+            raise ValueError(f"{paper.paper_id} has no measurements")
+        for measurement in paper.measurements:
+            if measurement.particle_size is not None and measurement.unit not in UNIT_FACTORS_TO_NM:
+                raise ValueError(f"unsupported unit in {paper.paper_id}: {measurement.unit}")
+
+
+def validate_tasks(tasks: list[Task], papers: list[Paper]) -> None:
+    if len(tasks) != 20:
+        raise ValueError(f"expected exactly 20 tasks, got {len(tasks)}")
+    paper_ids = {paper.paper_id for paper in papers}
+    if sum(not task.gap for task in tasks) != 4:
+        raise ValueError("expected exactly four fully specified gap=false tasks")
+    required_keys = {"experiment", "output_unit", "polymer_filter", "sampling_site_filter", "missing_value_policy"}
+    for task in tasks:
+        if not 3 <= len(task.paper_ids) <= 5:
+            raise ValueError(f"{task.task_id} must contain 3–5 papers")
+        if not set(task.paper_ids).issubset(paper_ids):
+            raise ValueError(f"{task.task_id} references an unknown paper")
+        if set(task.hidden) != required_keys:
+            raise ValueError(f"{task.task_id} has incorrect hidden requirement keys")
+        if task.hidden["output_unit"] not in UNIT_FACTORS_TO_NM:
+            raise ValueError(f"{task.task_id} has an unsupported output unit")
+        if task.hidden["missing_value_policy"] not in {"omit row", "include row with null"}:
+            raise ValueError(f"{task.task_id} has an unsupported missing-value policy")
+
+
+def paper_by_id(papers: list[Paper]) -> dict[str, Paper]:
+    return {paper.paper_id: paper for paper in papers}
+
+
+def convert_size(value: float | None, source_unit: str | None, target_unit: str) -> float | None:
+    if value is None or source_unit is None:
+        return None
+    if source_unit not in UNIT_FACTORS_TO_NM or target_unit not in UNIT_FACTORS_TO_NM:
+        raise ValueError(f"cannot convert {source_unit} to {target_unit}")
+    return value * UNIT_FACTORS_TO_NM[source_unit] / UNIT_FACTORS_TO_NM[target_unit]
+
+
+def gold_rows(task: Task, papers: list[Paper]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for paper_id in task.paper_ids:
+        paper = paper_by_id(papers)[paper_id]
+        if task.hidden["polymer_filter"] and paper.polymer_type != task.hidden["polymer_filter"]:
+            continue
+        if task.hidden["sampling_site_filter"] and paper.sampling_site != task.hidden["sampling_site_filter"]:
+            continue
+        measurement = next(
+            (item for item in paper.measurements if item.experiment == task.hidden["experiment"]),
+            None,
+        )
+        if measurement is None:
+            value = None
+        else:
+            value = convert_size(measurement.particle_size, measurement.unit, task.hidden["output_unit"])
+        if value is None and task.hidden["missing_value_policy"] == "omit row":
+            continue
+        rows.append(
+            {
+                "paper_id": paper.paper_id,
+                "polymer_type": paper.polymer_type,
+                "particle_size": value,
+                "unit": task.hidden["output_unit"],
+                "experiment": task.hidden["experiment"],
+                "sampling_site": paper.sampling_site,
+            }
+        )
+    return rows
+
+
 def task_by_id(task_id: str) -> Task:
-    for task in make_tasks():
+    for task in load_tasks():
         if task.task_id == task_id:
             return task
     raise KeyError(f"Unknown task: {task_id}")
