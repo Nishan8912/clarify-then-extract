@@ -1,0 +1,4501 @@
+{
+  "backend": "offline",
+  "model": null,
+  "n_tasks": 20,
+  "baseline_exact_accuracy": 0.5,
+  "clarified_exact_accuracy": 1.0,
+  "baseline_correct": 10,
+  "clarified_correct": 20,
+  "tasks": [
+    {
+      "task_id": "T01",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T02",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T07",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T08",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T10",
+      "baseline_correct": true,
+      "clarified_correct": true,
+      "questions": [
+        "Which experiment or measurement should I use when a paper reports more than one?",
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 120,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 75,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 210,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 90,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 160,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 45,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 300,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 60,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 180,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 130,
+          "unit": "µm",
+          "experiment": "digestion/recovery"
+        }
+      ]
+    },
+    {
+      "task_id": "T11",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T14",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T15",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T16",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T17",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T18",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T19",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    },
+    {
+      "task_id": "T20",
+      "baseline_correct": false,
+      "clarified_correct": true,
+      "questions": [
+        "Which unit should I use for particle size: micrometres (µm) or nanometres (nm)?"
+      ],
+      "baseline": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 0.85,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 0.64,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1.2,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 0.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 0.98,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 0.31,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1.5,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 0.43,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1.1,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 0.76,
+          "unit": "µm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "clarified": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ],
+      "expected": [
+        {
+          "paper_id": "MP-001",
+          "polymer_type": "PE",
+          "particle_size": 850,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-002",
+          "polymer_type": "PP",
+          "particle_size": 640,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-003",
+          "polymer_type": "PS",
+          "particle_size": 1200,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-004",
+          "polymer_type": "PET",
+          "particle_size": 500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-005",
+          "polymer_type": "PVC",
+          "particle_size": 980,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-006",
+          "polymer_type": "PA",
+          "particle_size": 310,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-007",
+          "polymer_type": "PE",
+          "particle_size": 1500,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-008",
+          "polymer_type": "PP",
+          "particle_size": 430,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-009",
+          "polymer_type": "PS",
+          "particle_size": 1100,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        },
+        {
+          "paper_id": "MP-010",
+          "polymer_type": "PET",
+          "particle_size": 760,
+          "unit": "nm",
+          "experiment": "accelerated aging"
+        }
+      ]
+    }
+  ]
+}
