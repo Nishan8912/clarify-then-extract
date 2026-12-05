@@ -12,7 +12,7 @@ class OllamaError(RuntimeError):
 
 
 class OllamaClient:
-    def __init__(self, host: str | None = None, model: str | None = None, timeout: int = 180):
+    def __init__(self, host: str | None = None, model: str | None = None, timeout: int = 600):
         self.host = (host or os.getenv("OLLAMA_HOST", "http://localhost:11434")).rstrip("/")
         self.model = model or os.getenv("OLLAMA_MODEL", "llama3.1:8b")
         self.timeout = timeout

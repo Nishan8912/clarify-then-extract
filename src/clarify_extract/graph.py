@@ -1,249 +1,225 @@
 from __future__ import annotations
 
-import json
 import re
 from typing import Any, TypedDict
 
-from .dataset import convert_size
+from .dataset import apply_spec
 from .models import AgentResult, Paper, Task
 from .ollama_client import OllamaClient
 
 try:
     from langgraph.graph import END, StateGraph
-except ImportError:  # pragma: no cover - only used before dependencies are installed
-    END = "__end__"
-    StateGraph = None
-
+except ImportError:  # pragma: no cover
+    END, StateGraph = "__end__", None
 
 CONDITIONS = ("none", "rule", "plain", "proactive")
-POLYMERS = ("PET", "PVC", "PE", "PP", "PS", "PA")
+PIPELINES = ("spec", "e2e")
+SPEC_KEYS = ("experiment", "output_unit", "polymer_filter", "sampling_site_filter", "missing_value_policy")
 SITES = ("coastal sand", "wastewater", "river", "lake", "soil")
+POLYMERS = ("PET", "PVC", "PE", "PP", "PS", "PA")
 
 
 class GraphState(TypedDict, total=False):
     task: Task
     papers: list[Paper]
     condition: str
+    pipeline: str
     seed: int
+    temperature: float
     questions: list[str]
     user_answers: list[str]
+    question_classifications: list[dict[str, str]]
+    inferred_spec: dict[str, Any]
+    raw_extraction: list[dict[str, Any]]
     extraction: list[dict[str, Any]]
-    backend: str
 
 
 class ClarifyExtractAgent:
-    """Run the question-generation, simulated-user, and extraction graph."""
-
     def __init__(self, backend: str = "offline", client: OllamaClient | None = None):
-        if backend not in {"offline", "ollama"}:
-            raise ValueError("backend must be 'offline' or 'ollama'")
+        if backend not in ("offline", "ollama"):
+            raise ValueError("unknown backend")
         self.backend = backend
         self.client = client or OllamaClient()
-        self._graph = self._build_graph() if StateGraph else None
+        self.raw_cache: dict[tuple[str, int, float], list[dict[str, Any]]] = {}
+        self.graph = self._build_graph() if StateGraph else None
 
     def _build_graph(self):
         graph = StateGraph(GraphState)
-        graph.add_node("question_stage", self._question_stage)
-        graph.add_node("simulate_user", self._simulate_user)
-        graph.add_node("extract", self._extract)
-        graph.set_entry_point("question_stage")
-        graph.add_conditional_edges(
-            "question_stage",
-            lambda state: "extract" if state["condition"] == "none" else "simulate_user",
-        )
-        graph.add_edge("simulate_user", "extract")
-        graph.add_edge("extract", END)
+        for name, fn in (("question", self._question), ("user", self._user), ("spec", self._spec),
+                         ("raw", self._raw), ("apply", self._apply), ("e2e", self._e2e)):
+            graph.add_node(name, fn)
+        graph.set_entry_point("question")
+        graph.add_conditional_edges("question", lambda s: "spec" if s["condition"] == "none" else "user")
+        graph.add_edge("user", "spec")
+        graph.add_conditional_edges("spec", lambda s: "raw" if s["pipeline"] == "spec" else "e2e")
+        graph.add_edge("raw", "apply")
+        graph.add_edge("apply", END)
+        graph.add_edge("e2e", END)
         return graph.compile()
 
-    def run(
-        self,
-        task: Task,
-        papers: list[Paper],
-        condition: str = "rule",
-        seed: int = 0,
-        with_clarification: bool | None = None,
-    ) -> AgentResult:
-        # Backward-compatible argument for the original fixture API.
+    def run(self, task: Task, papers: list[Paper], condition: str = "rule", seed: int = 0,
+            with_clarification: bool | None = None, pipeline: str = "spec", temperature: float = 0.0) -> AgentResult:
         if with_clarification is not None:
             condition = "rule" if with_clarification else "none"
-        if condition not in CONDITIONS:
-            raise ValueError(f"condition must be one of {CONDITIONS}")
-        initial: GraphState = {
-            "task": task,
-            "papers": papers,
-            "condition": condition,
-            "seed": seed,
-            "questions": [],
-            "user_answers": [],
-            "extraction": [],
-            "backend": self.backend,
-        }
-        final = self._graph.invoke(initial) if self._graph else self._fallback(initial)
-        return AgentResult(
-            task_id=task.task_id,
-            condition=condition,
-            seed=seed,
-            questions=final.get("questions", []),
-            user_answers=final.get("user_answers", []),
-            extraction=final.get("extraction", []),
-            backend=self.backend,
-        )
+        if condition not in CONDITIONS or pipeline not in PIPELINES:
+            raise ValueError("unknown condition or pipeline")
+        state: GraphState = {"task": task, "papers": papers, "condition": condition, "pipeline": pipeline,
+                             "seed": seed, "temperature": temperature, "questions": [], "user_answers": [],
+                             "question_classifications": [], "inferred_spec": {}, "raw_extraction": [], "extraction": []}
+        if self.graph:
+            state = self.graph.invoke(state)
+        else:
+            state = self._question(state)
+            if condition != "none":
+                state = self._user(state)
+            state = self._spec(state)
+            state = self._apply(self._raw(state)) if pipeline == "spec" else self._e2e(state)
+        return AgentResult(task_id=task.task_id, condition=condition, seed=seed, questions=state["questions"],
+                           user_answers=state["user_answers"], question_classifications=state["question_classifications"],
+                           inferred_spec=state["inferred_spec"], raw_extraction=state["raw_extraction"],
+                           extraction=state["extraction"], backend=self.backend, pipeline=pipeline, temperature=temperature)
 
-    def _fallback(self, state: GraphState) -> GraphState:
-        state = self._question_stage(state)
-        if state["condition"] != "none":
-            state = self._simulate_user(state)
-        return self._extract(state)
+    def _chat(self, state: GraphState, system: str, user: str) -> dict[str, Any]:
+        return self.client.chat_json(system, user, seed=state["seed"], temperature=state["temperature"])
 
-    def _question_stage(self, state: GraphState) -> GraphState:
+    def _question(self, state: GraphState) -> GraphState:
         condition = state["condition"]
         if condition == "none":
-            state["questions"] = []
-        elif condition == "rule":
-            state["questions"] = self._rule_questions(state["task"].request)
-        elif self.backend == "offline":
-            # Deterministic test doubles keep unit tests independent of Ollama.
-            state["questions"] = self._offline_questions(state["task"].request, condition)
-        else:
-            titles = ", ".join(paper.title for paper in state["papers"])
-            system = self._question_system_prompt(condition)
-            result = self.client.chat_json(
-                system,
-                f"Request: {state['task'].request}\nPaper titles only: {titles}",
-                seed=state["seed"],
-            )
-            state["questions"] = [str(item) for item in result.get("questions", [])][:3]
+            return state
+        if condition == "rule" or self.backend == "offline":
+            questions = self._rule_questions(state["task"].request)
+            state["questions"] = questions[:2] if condition == "plain" else questions
+            return state
+        system = ("Ask up to three short clarification questions if anything is unclear. " if condition == "plain" else
+                  "Identify missing experiment, output unit, polymer/site filter, and missing-value policy. Ask up to three questions about missing requirements. ")
+        system += 'Return JSON {"questions": [string]}; return [] if nothing important is missing.'
+        titles = ", ".join(p.title for p in state["papers"])
+        response = self._chat(state, system, f"Request: {state['task'].request}\nPaper titles only: {titles}")
+        state["questions"] = [str(q) for q in response.get("questions", []) if isinstance(q, str)][:3]
         return state
-
-    @staticmethod
-    def _question_system_prompt(condition: str) -> str:
-        if condition == "plain":
-            return (
-                "You will extract data from scientific papers for the user's request. "
-                "If anything is unclear, ask up to 3 short questions. Return JSON "
-                '{"questions": [string]}. Return an empty list if nothing is unclear.'
-            )
-        return (
-            "You will extract data from scientific papers for the user's request. "
-            "Before extracting, think about what the user has NOT said but you would need: "
-            "which experiment or condition, units, which samples or polymers to include, "
-            "which papers count, and how to handle missing values. Ask up to 3 questions "
-            "only about information missing from the request. If nothing important is "
-            "missing, ask nothing. Return JSON {\"questions\": [string]}."
-        )
 
     @staticmethod
     def _rule_questions(request: str) -> list[str]:
-        text = request.lower()
-        questions: list[str] = []
-        if not any(word in text for word in ("recovery", "digestion", "aged", "aging", "condition")):
+        lower = request.lower()
+        questions = []
+        if not any(x in lower for x in ("recovery", "digestion", "aged", "aging")):
             questions.append("Which experiment or condition should I use?")
-        if not re.search(r"\b(µm|um|micromet(?:er|re)s?|nm|nanomet(?:er|re)s?|mm|millimet(?:er|re)s?)\b", text):
-            questions.append("Which unit should I use for particle size: nm, µm, or mm?")
-        if not any(polymer in request.upper() for polymer in POLYMERS) and not any(
-            phrase in text for phrase in ("all polymers", "no polymer filter", "each polymer")
-        ):
-            questions.append("Should I include all polymers or restrict the extraction to a polymer type?")
-        if not any(site in text for site in SITES) and not any(
-            phrase in text for phrase in ("all sites", "no site filter", "each site")
-        ):
-            questions.append("Should I include all sampling sites or restrict the extraction to a site?")
-        if not any(word in text for word in ("missing", "null", "omit", "exclude", "drop", "leave out")):
-            questions.append("If a paper has no value, should I omit its row or include a null row?")
+        if not re.search(r"\b(?:µm|μm|um|nm|mm|micromet(?:er|re)s?|nanomet(?:er|re)s?|millimet(?:er|re)s?)\b", lower):
+            questions.append("Which unit should I use for particle size?")
+        if not any(re.search(rf"\b{x}\b", request, re.I) for x in POLYMERS) and "all polymers" not in lower:
+            questions.append("Which polymer should I include?")
+        if not any(x in lower for x in SITES) and "all sites" not in lower:
+            questions.append("Which sampling site should I include?")
+        if not any(x in lower for x in ("missing", "null", "omit", "exclude", "drop")):
+            questions.append("Should I omit rows with missing values or include null rows?")
         return questions[:3]
 
-    @classmethod
-    def _offline_questions(cls, request: str, condition: str) -> list[str]:
-        """Deterministic test doubles for the two LLM question conditions."""
-        rule_questions = cls._rule_questions(request)
-        if condition == "plain":
-            return rule_questions[:2]
-        return rule_questions[:3]
-
-    def _simulate_user(self, state: GraphState) -> GraphState:
-        task = state["task"]
+    def _classify(self, state: GraphState, question: str) -> str:
         if self.backend == "offline":
-            answers: list[str] = []
-            for question in state.get("questions", []):
-                answers.append(self._offline_user_answer(question, task))
-            state["user_answers"] = answers
-            return state
+            q = question.lower()
+            for key, words in (("experiment", ("experiment", "condition", "aging", "recovery")),
+                               ("output_unit", ("unit",)), ("polymer_filter", ("polymer",)),
+                               ("sampling_site_filter", ("site",)), ("missing_value_policy", ("missing", "null", "omit"))):
+                if any(word in q for word in words):
+                    return key
+            return "none"
+        response = self._chat(state, 'Classify the question by the single requirement it asks about. Return JSON {"requirement_key": string}. Choose one of experiment, output_unit, polymer_filter, sampling_site_filter, missing_value_policy, none.', question)
+        key = response.get("requirement_key", "none")
+        return key if key in SPEC_KEYS else "none"
 
-        result = self.client.chat_json(
-            "You are a simulated scientific-paper user. You have hidden requirements and must answer only the questions asked, briefly. Say 'No preference' for questions unrelated to those requirements. Do not volunteer extra requirements. Return JSON exactly as {\"answers\": [string]}.",
-            json.dumps(
-                {"hidden_requirements": task.hidden_answers, "questions": state.get("questions", [])},
-                ensure_ascii=False,
-            ),
-            seed=state["seed"],
-        )
-        state["user_answers"] = [str(item) for item in result.get("answers", [])]
+    @staticmethod
+    def answer_for_key(key: str, hidden: dict[str, Any]) -> str:
+        if key == "none":
+            return "No preference."
+        value = hidden[key]
+        if key == "experiment":
+            return f"Use {value}."
+        if key == "output_unit":
+            return f"Report particle sizes in {value}."
+        if key == "polymer_filter":
+            return f"Include only {value}." if value else "Include all polymers; no polymer filter."
+        if key == "sampling_site_filter":
+            return f"Include only {value}." if value else "Include all sampling sites; no site filter."
+        return f"Use the missing-value policy: {value}."
+
+    def _user(self, state: GraphState) -> GraphState:
+        classifications = []
+        for question in state["questions"]:
+            key = self._classify(state, question)
+            answer = self.answer_for_key(key, state["task"].hidden)
+            classifications.append({"question": question, "requirement_key": key, "answer": answer})
+        state["question_classifications"] = classifications
+        state["user_answers"] = [item["answer"] for item in classifications]
+        return state
+
+    def _spec(self, state: GraphState) -> GraphState:
+        transcript = "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(state["questions"], state["user_answers"]))
+        if self.backend == "offline":
+            state["inferred_spec"] = self._offline_spec(state["task"].request + "\n" + transcript)
+        else:
+            system = ('Infer requirements from the request and clarification transcript. No paper text is available. '
+                      'Return JSON with exactly five keys: experiment, output_unit, polymer_filter, sampling_site_filter, '
+                      'missing_value_policy. Experiment must be "digestion/recovery" or "accelerated aging"; '
+                      'default to "digestion/recovery" if unstated. Output unit must be "nm", "µm", or "mm"; '
+                      'default to "µm" if unstated. Polymer filter must be PE, PP, PS, PET, PVC, PA, or null; '
+                      'site filter must be river, lake, coastal sand, wastewater, soil, or null. Use null for no filter. '
+                      'Missing-value policy must be "omit row" or "include row with null"; default to "omit row" if unstated. '
+                      'Do not infer filters from paper titles.')
+            response = self._chat(state, system, f"Request: {state['task'].request}\nClarification transcript:\n{transcript}")
+            state["inferred_spec"] = {key: response.get(key) for key in SPEC_KEYS}
         return state
 
     @staticmethod
-    def _offline_user_answer(question: str, task: Task) -> str:
-        lower = question.lower()
-        hidden = task.hidden
-        if "experiment" in lower or "condition" in lower:
-            return f"Use {hidden['experiment']}."
-        if "unit" in lower:
-            return f"Report sizes in {hidden['output_unit']}."
-        if "polymer" in lower:
-            return f"{hidden['polymer_filter'] or 'No preference; include all polymers.'}"
-        if "site" in lower:
-            return f"{hidden['sampling_site_filter'] or 'No preference; include all sites.'}"
-        if "missing" in lower or "null" in lower or "omit" in lower:
-            return f"{hidden['missing_value_policy']}."
-        return "No preference."
+    def _offline_spec(text: str) -> dict[str, Any]:
+        from .metrics import normalize_polymer, normalize_unit
+        lower = text.lower()
+        experiment = "accelerated aging" if any(x in lower for x in ("aging", "aged")) else "digestion/recovery"
+        unit_match = re.search(r"\b(?:nm|µm|μm|um|mm|nanomet(?:er|re)s?|micromet(?:er|re)s?|millimet(?:er|re)s?)\b", lower)
+        unit = normalize_unit(unit_match.group(0)) if unit_match else "µm"
+        polymer = next((normalize_polymer(m.group(0)) for m in re.finditer(r"\b(?:PE|PP|PS|PET|PVC|PA)\b", text, re.I)), None)
+        site = next((s for s in SITES if s in lower), None)
+        missing = "include row with null" if any(x in lower for x in ("include a null", "include null", "keep a place", "including missing", "do not drop")) else "omit row"
+        return dict(experiment=experiment, output_unit=unit, polymer_filter=polymer,
+                    sampling_site_filter=site, missing_value_policy=missing)
 
-    def _extract(self, state: GraphState) -> GraphState:
-        if self.backend == "offline":
-            state["extraction"] = self._offline_extract(state)
+    def _raw(self, state: GraphState) -> GraphState:
+        cache_key = (state["task"].task_id, state["seed"], state["temperature"])
+        if cache_key in self.raw_cache:
+            state["raw_extraction"] = self.raw_cache[cache_key]
             return state
-
-        context = "\n".join(f"{paper.paper_id} — {paper.title}: {paper.text}" for paper in state["papers"])
-        transcript = "\n".join(
-            f"Q: {question}\nA: {answer}"
-            for question, answer in zip(state.get("questions", []), state.get("user_answers", []))
-        )
-        result = self.client.chat_json(
-            "You extract scientific data. Use only evidence in the paper text and the request. Apply the clarification transcript when present. Return JSON exactly as {\"rows\": [{\"paper_id\": string, \"polymer_type\": string, \"particle_size\": number|null, \"unit\": string, \"experiment\": string, \"sampling_site\": string}]}. Return a null particle_size when the requested measurement is not reported and the user asked to keep missing rows.",
-            f"Request: {state['task'].request}\nClarification transcript:\n{transcript}\nPapers:\n{context}",
-            seed=state["seed"],
-        )
-        state["extraction"] = list(result.get("rows", []))
+        if self.backend == "offline":
+            state["raw_extraction"] = [dict(paper_id=p.paper_id, polymer_type=p.polymer_type,
+                                            particle_size=m.particle_size, unit=m.unit,
+                                            experiment=m.experiment, sampling_site=p.sampling_site)
+                                       for p in state["papers"] for m in p.measurements]
+            self.raw_cache[cache_key] = state["raw_extraction"]
+            return state
+        papers = "\n".join(f"{p.paper_id} — {p.title}: {p.text}" for p in state["papers"])
+        system = ('Extract every experiment particle-size measurement from the papers. Keep numeric values and units as written; '
+                  'include null for unreported experiment sizes. Do not apply filters, conversions, or missing-value policy. '
+                  'Use canonical experiment labels exactly "digestion/recovery" and "accelerated aging" for the two arms. '
+                  'Use canonical site labels river, lake, coastal sand, wastewater, or soil. '
+                  'Use polymer codes PE, PP, PS, PET, PVC, or PA. Do not confuse filter pore sizes or exposure settings with particle sizes. '
+                  'Return JSON {"rows": [{"paper_id": string, "polymer_type": string, "particle_size": number|null, '
+                  '"unit": string|null, "experiment": string, "sampling_site": string}]}.' )
+        response = self._chat(state, system, f"Request: {state['task'].request}\nPapers:\n{papers}")
+        state["raw_extraction"] = response.get("rows", []) if isinstance(response.get("rows"), list) else []
+        self.raw_cache[cache_key] = state["raw_extraction"]
         return state
 
-    def _offline_extract(self, state: GraphState) -> list[dict[str, Any]]:
-        """Deterministic test double that applies constraints from request/transcript."""
-        task = state["task"]
-        text = f"{task.request} {' '.join(state.get('user_answers', []))}".lower()
-        experiment = "accelerated aging" if any(word in text for word in ("aging", "aged", "age")) else "digestion/recovery"
-        unit = next((unit for unit in ("mm", "µm", "um", "nm") if unit in text), "µm")
-        polymer_filter = next((polymer for polymer in POLYMERS if re.search(rf"\b{polymer}\b", text, re.I)), None)
-        site_filter = next((site for site in SITES if site in text), None)
-        include_missing = any(word in text for word in ("missing", "null", "keep", "include", "not reported")) and not any(
-            word in text for word in ("omit", "exclude", "drop", "leave out")
-        )
-        rows: list[dict[str, Any]] = []
-        for paper in state["papers"]:
-            if polymer_filter and paper.polymer_type != polymer_filter:
-                continue
-            if site_filter and paper.sampling_site != site_filter:
-                continue
-            measurement = next(item for item in paper.measurements if item.experiment == experiment)
-            value = convert_size(measurement.particle_size, measurement.unit, unit)
-            if value is None and not include_missing:
-                continue
-            rows.append(
-                {
-                    "paper_id": paper.paper_id,
-                    "polymer_type": paper.polymer_type,
-                    "particle_size": value,
-                    "unit": unit,
-                    "experiment": experiment,
-                    "sampling_site": paper.sampling_site,
-                }
-            )
-        return rows
+    def _apply(self, state: GraphState) -> GraphState:
+        state["extraction"] = apply_spec(state["raw_extraction"], state["inferred_spec"])
+        return state
 
+    def _e2e(self, state: GraphState) -> GraphState:
+        if self.backend == "offline":
+            state = self._raw(state)
+            return self._apply(state)
+        papers = "\n".join(f"{p.paper_id} — {p.title}: {p.text}" for p in state["papers"])
+        transcript = "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(state["questions"], state["user_answers"]))
+        system = ('Extract scientific data directly using the request, clarification, and paper text. Return JSON '
+                  '{"rows": [{"paper_id": string, "polymer_type": string, "particle_size": number|null, '
+                  '"unit": string, "experiment": string, "sampling_site": string}]}.' )
+        response = self._chat(state, system, f"Request: {state['task'].request}\nClarification transcript:\n{transcript}\nPapers:\n{papers}")
+        state["extraction"] = response.get("rows", []) if isinstance(response.get("rows"), list) else []
+        return state

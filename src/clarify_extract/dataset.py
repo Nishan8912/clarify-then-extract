@@ -102,11 +102,45 @@ def paper_by_id(papers: list[Paper]) -> dict[str, Paper]:
 
 
 def convert_size(value: float | None, source_unit: str | None, target_unit: str) -> float | None:
+    from .metrics import normalize_unit
+
     if value is None or source_unit is None:
         return None
+    source_unit, target_unit = normalize_unit(source_unit), normalize_unit(target_unit)
     if source_unit not in UNIT_FACTORS_TO_NM or target_unit not in UNIT_FACTORS_TO_NM:
         raise ValueError(f"cannot convert {source_unit} to {target_unit}")
     return value * UNIT_FACTORS_TO_NM[source_unit] / UNIT_FACTORS_TO_NM[target_unit]
+
+
+def apply_spec(raw_rows: list[dict[str, Any]], spec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Apply inferred requirements to raw paper measurements without a model call."""
+    from .metrics import normalize_polymer, normalize_unit
+
+    experiment = str(spec.get("experiment") or "").strip().casefold()
+    unit = normalize_unit(spec.get("output_unit"))
+    polymer_filter = normalize_polymer(spec.get("polymer_filter"))
+    site_filter = str(spec.get("sampling_site_filter") or "").strip().casefold()
+    policy = str(spec.get("missing_value_policy") or "").strip().casefold()
+    if unit not in UNIT_FACTORS_TO_NM:
+        return []
+    output = []
+    for row in raw_rows:
+        if not isinstance(row, dict) or str(row.get("experiment") or "").strip().casefold() != experiment:
+            continue
+        if polymer_filter and normalize_polymer(row.get("polymer_type")) != polymer_filter:
+            continue
+        if site_filter and str(row.get("sampling_site") or "").strip().casefold() != site_filter:
+            continue
+        try:
+            value = convert_size(row.get("particle_size"), row.get("unit"), unit)
+        except (ValueError, TypeError):
+            continue
+        if value is None and policy != "include row with null":
+            continue
+        output.append({"paper_id": row.get("paper_id"), "polymer_type": normalize_polymer(row.get("polymer_type")),
+                       "particle_size": value, "unit": unit, "experiment": row.get("experiment"),
+                       "sampling_site": row.get("sampling_site")})
+    return output
 
 
 def gold_rows(task: Task, papers: list[Paper]) -> list[dict[str, Any]]:

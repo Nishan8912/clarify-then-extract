@@ -41,8 +41,13 @@ class AgentResult:
     seed: int
     questions: list[str] = field(default_factory=list)
     user_answers: list[str] = field(default_factory=list)
+    question_classifications: list[dict[str, str]] = field(default_factory=list)
+    inferred_spec: dict[str, Any] = field(default_factory=dict)
+    raw_extraction: list[dict[str, Any]] = field(default_factory=list)
     extraction: list[dict[str, Any]] = field(default_factory=list)
     backend: str = "offline"
+    pipeline: str = "spec"
+    temperature: float = 0.0
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)

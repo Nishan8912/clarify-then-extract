@@ -8,9 +8,10 @@ scientific papers after resolving underspecified user requests.
 The experiment evaluates whether clarifying questions improve extraction of
 microplastics measurements. Requests may omit the experiment, output units,
 polymer or site filters, and the policy for missing measurements. A question
-generator receives the request and paper titles, a simulated user answers using
-hidden task requirements, and an extractor receives the papers and the resulting
-conversation.
+generator receives the request and paper titles. A simulated user answers only
+the requirement asked about. A separate model call infers a five-field
+specification from the request and transcript. The extractor reads paper text
+and emits raw measurements; deterministic code applies the specification.
 
 The study is motivated by Huang et al. (2025), who examine proactive
 information gathering by language models:
@@ -75,19 +76,29 @@ python -m clarify_extract.cli evaluate \
   --model llama3.1:8b \
   --condition all \
   --seeds 3 \
-  --output results/llama3.1-8b.json
+  --output results/llama3.1-8b-spec.json
 ```
 
 Summarize one or more result files:
 
 ```bash
 python -m clarify_extract.cli summarize \
-  results/llama3.1-8b.json \
-  results/qwen2.5-7b.json
+  results/llama3.1-8b-spec.json \
+  results/qwen2.5-7b-spec.json
 ```
 
-Temperature is set to zero. The seed is passed to Ollama and aggregate values
-are reported as mean ± sample standard deviation across seeds.
+The default `--pipeline spec` separates raw extraction from specification
+application. Use `--pipeline e2e` for the previous direct extractor. Runs with
+`--seeds 1` use temperature 0; runs with `--seeds > 1` use temperature 0.7 and
+pass each seed to Ollama. Aggregate values are mean ± sample standard deviation
+across seeds.
+
+Sample 30 logged question/answer pairs for manual checking:
+
+```bash
+python scripts/sample_qa.py results/llama3.1-8b-spec.json results/qwen2.5-7b-spec.json \
+  --output results/question-answer-sample.csv
+```
 
 ## Experimental conditions
 
@@ -98,10 +109,14 @@ are reported as mean ± sample standard deviation across seeds.
 | `plain` | Ask an Ollama model to ask up to three questions when the request is unclear. |
 | `proactive` | Ask an Ollama model to identify missing experiment, unit, filter, paper/site, and missing-value requirements. |
 
-The question stage receives only the request and paper titles. The simulated
-user receives the hidden requirements and the questions, and answers only what
-was asked. The extraction stage receives the request, paper text, and question
-transcript.
+The question stage receives the request and paper titles. For each question, a
+short model call classifies the requested hidden-requirement key (or `none`).
+A fixed template supplies only that key's answer; `none` receives “No
+preference.” The spec inference stage sees the request and transcript without
+paper text. The raw extractor reads the request and paper text, then
+deterministic code applies the inferred filters, unit conversion, and policy
+for missing measurements. Per-task reports retain classifications, spec, raw
+rows, and final rows.
 
 ## Dataset
 
@@ -125,50 +140,44 @@ than the structured gold fields.
 
 The evaluator reports:
 
-- exact task accuracy;
-- row-level precision, recall, and F1;
+- overall spec accuracy (all five fields correct) and per-field accuracy;
+- value F1: matched paper ID and normalized polymer, with size within 1% after
+  converting both values to nm;
+- compliance F1: value match plus requested output unit and experiment label;
+- exact task accuracy: all final rows match under compliance scoring;
 - mean questions per task;
 - unnecessary-question rate on `gap: false` tasks;
 - requirement coverage for experiment, output unit, polymer filter, sampling
   site, and missing-value policy.
 
-A row is correct when its paper ID, polymer type, and unit match the gold row
-and its numeric value is within 1% relative error. Null values are scored using
-the task's missing-value policy.
+The row metrics use micro-averaged precision and recall across tasks. Duplicate
+predictions cannot match the same gold row twice. Two null values match for the
+value criterion; the missing-value policy controls whether the row is present.
 
 ## Results
 
-Results below are from 20 tasks, four conditions, and three seeds per model.
-All reported seed standard deviations were 0.000.
+The spec-pipeline results below use 20 tasks, four conditions, and three seeds
+per model at temperature 0.7. Values are mean ± sample standard deviation
+across seeds. The prior end-to-end results are not comparable because the
+pipeline, scoring, and temperature changed.
 
-| Model | Condition | Exact accuracy | Row F1 | Mean questions | Unnecessary-question rate | Coverage |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| llama3.1:8b | none | 0.050 ± 0.000 | 0.065 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
-| llama3.1:8b | rule | 0.050 ± 0.000 | 0.062 ± 0.000 | 1.800 ± 0.000 | 0.500 ± 0.000 | 0.360 ± 0.000 |
-| llama3.1:8b | plain | 0.050 ± 0.000 | 0.048 ± 0.000 | 2.550 ± 0.000 | 1.000 ± 0.000 | 0.460 ± 0.000 |
-| llama3.1:8b | proactive | 0.050 ± 0.000 | 0.071 ± 0.000 | 3.000 ± 0.000 | 1.000 ± 0.000 | 0.640 ± 0.000 |
-| qwen2.5:7b | none | 0.100 ± 0.000 | 0.110 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
-| qwen2.5:7b | rule | 0.150 ± 0.000 | 0.150 ± 0.000 | 1.800 ± 0.000 | 0.500 ± 0.000 | 0.360 ± 0.000 |
-| qwen2.5:7b | plain | 0.100 ± 0.000 | 0.125 ± 0.000 | 2.800 ± 0.000 | 1.000 ± 0.000 | 0.500 ± 0.000 |
-| qwen2.5:7b | proactive | 0.100 ± 0.000 | 0.146 ± 0.000 | 1.300 ± 0.000 | 1.000 ± 0.000 | 0.520 ± 0.000 |
+| Model | Condition | Spec accuracy | Experiment | Unit | Polymer | Site | Missing policy | Value F1 | Compliance F1 | Exact accuracy | Mean questions | Unnecessary rate | Coverage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| llama3.1:8b | none | 0.617 ± 0.076 | 0.983 ± 0.029 | 0.700 ± 0.087 | 0.883 ± 0.029 | 0.950 ± 0.000 | 0.950 ± 0.000 | 0.754 ± 0.092 | 0.560 ± 0.035 | 0.483 ± 0.058 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| llama3.1:8b | rule | 0.717 ± 0.161 | 0.883 ± 0.029 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.800 ± 0.173 | 0.744 ± 0.062 | 0.744 ± 0.062 | 0.633 ± 0.058 | 2.100 ± 0.000 | 0.500 ± 0.000 | 0.367 ± 0.046 |
+| llama3.1:8b | plain | 0.667 ± 0.076 | 0.950 ± 0.000 | 0.800 ± 0.050 | 0.933 ± 0.029 | 0.917 ± 0.058 | 0.933 ± 0.029 | 0.767 ± 0.021 | 0.638 ± 0.089 | 0.500 ± 0.050 | 2.750 ± 0.132 | 1.000 ± 0.000 | 0.373 ± 0.031 |
+| llama3.1:8b | proactive | 0.467 ± 0.029 | 0.950 ± 0.050 | 0.733 ± 0.058 | 0.850 ± 0.050 | 0.850 ± 0.000 | 0.883 ± 0.029 | 0.676 ± 0.103 | 0.477 ± 0.053 | 0.367 ± 0.029 | 1.017 ± 0.551 | 0.167 ± 0.289 | 0.127 ± 0.061 |
+| qwen2.5:7b | none | 0.717 ± 0.058 | 0.900 ± 0.000 | 0.767 ± 0.058 | 0.983 ± 0.029 | 1.000 ± 0.000 | 0.950 ± 0.000 | 0.820 ± 0.038 | 0.706 ± 0.068 | 0.500 ± 0.087 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| qwen2.5:7b | rule | 0.850 ± 0.000 | 0.850 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.802 ± 0.013 | 0.802 ± 0.013 | 0.633 ± 0.029 | 2.100 ± 0.000 | 0.500 ± 0.000 | 0.420 ± 0.000 |
+| qwen2.5:7b | plain | 0.667 ± 0.076 | 0.850 ± 0.000 | 0.767 ± 0.076 | 0.900 ± 0.087 | 1.000 ± 0.000 | 0.950 ± 0.000 | 0.774 ± 0.022 | 0.705 ± 0.030 | 0.483 ± 0.058 | 2.000 ± 0.132 | 1.000 ± 0.000 | 0.237 ± 0.023 |
+| qwen2.5:7b | proactive | 0.650 ± 0.050 | 0.900 ± 0.050 | 0.967 ± 0.058 | 0.900 ± 0.050 | 0.917 ± 0.029 | 0.933 ± 0.029 | 0.773 ± 0.042 | 0.763 ± 0.058 | 0.533 ± 0.029 | 2.867 ± 0.058 | 1.000 ± 0.000 | 0.490 ± 0.026 |
 
-On this dataset, clarification did not improve exact accuracy for
-`llama3.1:8b`. For `qwen2.5:7b`, the rule condition had the highest exact
-accuracy. Proactive questioning produced higher row F1 and coverage than plain
-questioning for both models, but the exact-task results are not sufficient to
-support deployment or inclusion in an SOP.
-
-Examples from seed 0:
-
-- `llama3.1:8b`, task `T01`: plain asked “What is the unit of measurement for
-  particle size?” Proactive asked “What units would you like the particle size
-  to be in (e.g. micrometers, nanometers)?”
-- `llama3.1:8b`, task `T02`: plain asked “What units are the particle sizes
-  measured in?” Proactive asked “Which papers count for PP particles?”
-- `qwen2.5:7b`, task `T10`: plain asked “Which specific sections or tables in
-  the papers should we focus on for the accelerated aging data?” Proactive asked
-  “Which specific accelerated aging conditions should be used for the polymers
-  P04, P08, and P11?”
+The `rule` condition had the highest mean exact accuracy for both models
+(0.633). Clarification effects were mixed for the other conditions. On the four
+fully specified (`gap: false`) tasks, `plain` asked at least one unnecessary
+question every time for both models. `Rule` did so half the time; `proactive`
+did so on 0.167 of llama runs and all qwen runs. These rates use 12 runs per
+model and condition (four tasks × three seeds).
 
 ## Testing
 
@@ -184,9 +193,10 @@ python -m clarify_extract.cli evaluate \
 python -m clarify_extract.cli summarize /tmp/offline-all.json
 ```
 
-Tests cover data validation, gold-row computation, unit conversion, relative
-tolerance, null handling, requirement coverage, and graph routing using a fake
-Ollama client. GitHub Actions runs the tests on Python 3.11 and 3.12.
+Tests cover data validation, polymer and unit normalization, spec scoring,
+deterministic spec application, row matching, and simulated-user templates
+using a fake Ollama client. GitHub Actions runs the tests on Python 3.11 and
+3.12.
 
 ## Repository structure
 
@@ -201,6 +211,7 @@ src/clarify_extract/
   ollama_client.py       local Ollama HTTP client
 tests/                   tests that do not require Ollama
 results/                 per-task model evaluation reports
+scripts/sample_qa.py     manual question/answer audit sample
 ```
 
 ## Limitations
@@ -208,6 +219,9 @@ results/                 per-task model evaluation reports
 - The papers are synthetic and do not replace a licensed scientific corpus.
 - The benchmark contains only 20 tasks.
 - The simulated user knows the hidden requirements.
+- Question classification is imperfect. The 30-pair audit sample includes
+  format and paper-content questions classified as output-unit questions;
+  those answers can reveal a requirement the question did not ask for.
 - Results depend on the local model, Ollama version, prompts, and hardware.
 - The project does not yet implement PDF parsing, retrieval, citation grounding,
   human evaluation, or an LLM judge for question coverage.
