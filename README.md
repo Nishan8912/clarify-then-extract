@@ -244,10 +244,14 @@ scripts/sample_qa.py     manual question/answer audit sample
 - The papers are synthetic and do not replace a licensed scientific corpus.
 - The benchmark contains only 20 tasks.
 - The simulated user knows the hidden requirements.
+- The rule checklist was written with knowledge of the five requirement types,
+  so its advantage is partly by design.
 - Question classification is imperfect. The guard blocks model proposals that
   fail its keyword check, but the check can also reject useful questions or
   accept questions that merely resemble a request for a requirement. The
   30-pair sample is provided for manual review.
+- All three audit misses were plain-condition questions rejected by an overly
+  strict guard, so scores for LLM-generated questions may be underestimated.
 - Results depend on the local model, Ollama version, prompts, and hardware.
 - The project does not yet implement PDF parsing, retrieval, citation grounding,
   human evaluation, or an LLM judge for question coverage.
