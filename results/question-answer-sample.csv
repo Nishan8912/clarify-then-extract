@@ -1,31 +1,31 @@
 model,condition,seed,task_id,question,model_requirement_key,requirement_key,answer,manual_ok
-qwen2.5:7b,rule,1,T01,Which experiment or condition should I use?,experiment,experiment,Use digestion/recovery.,
-qwen2.5:7b,rule,1,T18,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,
-llama3.1:8b,rule,0,T20,Which sampling site should I include?,sampling_site_filter,sampling_site_filter,Include all sampling sites; no site filter.,
-llama3.1:8b,plain,2,T11,"What will be the output format for the selected papers, e.g., tables, graphs, or text?",none,none,No preference.,
-qwen2.5:7b,plain,1,T05,Could you clarify what constitutes 'no measurement' in the context of omitting rows?,missing_value_policy,none,No preference.,
-qwen2.5:7b,plain,0,T11,Do you want the particle sizes for each paper to be displayed in a separate figure or in a single figure with multiple panels?,none,none,No preference.,
-qwen2.5:7b,rule,1,T10,Which sampling site should I include?,sampling_site_filter,sampling_site_filter,Include all sampling sites; no site filter.,
-llama3.1:8b,proactive,0,T18,Is the river recovery size relevant for 'Polystyrene transport in a lake-to-estuary gradient'?,experiment,none,No preference.,
-qwen2.5:7b,plain,0,T07,Which specific particle sizes are you referring to in each paper?,none,none,No preference.,
-qwen2.5:7b,rule,0,T07,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,
-qwen2.5:7b,plain,2,T20,Could you define what constitutes a missing measurement to ensure consistent omission?,missing_value_policy,none,No preference.,
-llama3.1:8b,plain,1,T17,Are there any specific data or information missing from the papers?,missing_value_policy,none,No preference.,
-qwen2.5:7b,plain,1,T01,Do the studies provide specific particle size ranges or only qualitative descriptions of particle size?,none,none,No preference.,
-llama3.1:8b,plain,0,T06,Are the post-aging sizes in nanometres available for all papers?,none,none,No preference.,
-llama3.1:8b,plain,2,T20,What does 'digestion/recovery' mean in the context of these experiments?,none,none,No preference.,
-llama3.1:8b,plain,0,T06,Are there any exceptions or conditions for excluding papers with unavailable post-aging sizes in nanometres?,missing_value_policy,none,No preference.,
-llama3.1:8b,rule,2,T07,Which unit should I use for particle size?,output_unit,output_unit,Report particle sizes in µm.,
-qwen2.5:7b,proactive,0,T12,What is the policy for handling missing values in the extracted data?,missing_value_policy,missing_value_policy,Use the missing-value policy: include row with null.,
-llama3.1:8b,plain,2,T08,Are the paper titles sufficient for understanding the content of each paper?,none,none,No preference.,
-qwen2.5:7b,plain,1,T15,Are there any specific guidelines for handling null values in the data report?,missing_value_policy,none,No preference.,
-qwen2.5:7b,proactive,2,T04,What are the aging sizes reported in the polypropylene in a wastewater polishing step study?,output_unit,none,No preference.,
-qwen2.5:7b,proactive,0,T07,What are the specific recovery particle sizes reported in the papers about polypropylene and polystyrene particles?,none,none,No preference.,
-llama3.1:8b,plain,0,T10,Are there any specific requirements for reporting polymers and sites?,polymer_filter,none,No preference.,
-llama3.1:8b,proactive,1,T07,How do the Polystyrene transport in a lake-to-estuary gradient differ from other lake sampling papers?,none,none,No preference.,
-llama3.1:8b,rule,2,T08,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,
-qwen2.5:7b,proactive,2,T12,What is the policy for handling missing values in the extracted data?,missing_value_policy,missing_value_policy,Use the missing-value policy: include row with null.,
-llama3.1:8b,rule,1,T16,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,
-qwen2.5:7b,proactive,1,T16,What type of polymer/site filter was used in the sampling process for each paper?,none,none,No preference.,
-llama3.1:8b,proactive,1,T17,Missing output unit,output_unit,none,No preference.,
-qwen2.5:7b,plain,0,T04,"Were the aging sizes of polyester fragments, polypropylene, and polyester mentioned in the respective papers reported quantitatively, and if not, how were they described qualitatively or qualitatively represented in the studies?",missing_value_policy,none,No preference.,
+qwen2.5:7b,rule,1,T01,Which experiment or condition should I use?,experiment,experiment,Use digestion/recovery.,yes
+qwen2.5:7b,rule,1,T18,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,yes
+llama3.1:8b,rule,0,T20,Which sampling site should I include?,sampling_site_filter,sampling_site_filter,Include all sampling sites; no site filter.,yes
+llama3.1:8b,plain,2,T11,"What will be the output format for the selected papers, e.g., tables, graphs, or text?",none,none,No preference.,yes
+qwen2.5:7b,plain,1,T05,Could you clarify what constitutes 'no measurement' in the context of omitting rows?,missing_value_policy,none,No preference.,yes
+qwen2.5:7b,plain,0,T11,Do you want the particle sizes for each paper to be displayed in a separate figure or in a single figure with multiple panels?,none,none,No preference.,yes
+qwen2.5:7b,rule,1,T10,Which sampling site should I include?,sampling_site_filter,sampling_site_filter,Include all sampling sites; no site filter.,yes
+llama3.1:8b,proactive,0,T18,Is the river recovery size relevant for 'Polystyrene transport in a lake-to-estuary gradient'?,experiment,none,No preference.,yes
+qwen2.5:7b,plain,0,T07,Which specific particle sizes are you referring to in each paper?,none,none,No preference.,yes
+qwen2.5:7b,rule,0,T07,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,yes
+qwen2.5:7b,plain,2,T20,Could you define what constitutes a missing measurement to ensure consistent omission?,missing_value_policy,none,No preference.,yes
+llama3.1:8b,plain,1,T17,Are there any specific data or information missing from the papers?,missing_value_policy,none,No preference.,yes
+qwen2.5:7b,plain,1,T01,Do the studies provide specific particle size ranges or only qualitative descriptions of particle size?,none,none,No preference.,yes
+llama3.1:8b,plain,0,T06,Are the post-aging sizes in nanometres available for all papers?,none,none,No preference.,yes
+llama3.1:8b,plain,2,T20,What does 'digestion/recovery' mean in the context of these experiments?,none,none,No preference.,yes
+llama3.1:8b,plain,0,T06,Are there any exceptions or conditions for excluding papers with unavailable post-aging sizes in nanometres?,missing_value_policy,none,No preference.,no
+llama3.1:8b,rule,2,T07,Which unit should I use for particle size?,output_unit,output_unit,Report particle sizes in µm.,yes
+qwen2.5:7b,proactive,0,T12,What is the policy for handling missing values in the extracted data?,missing_value_policy,missing_value_policy,Use the missing-value policy: include row with null.,yes
+llama3.1:8b,plain,2,T08,Are the paper titles sufficient for understanding the content of each paper?,none,none,No preference.,yes
+qwen2.5:7b,plain,1,T15,Are there any specific guidelines for handling null values in the data report?,missing_value_policy,none,No preference.,no
+qwen2.5:7b,proactive,2,T04,What are the aging sizes reported in the polypropylene in a wastewater polishing step study?,output_unit,none,No preference.,yes
+qwen2.5:7b,proactive,0,T07,What are the specific recovery particle sizes reported in the papers about polypropylene and polystyrene particles?,none,none,No preference.,yes
+llama3.1:8b,plain,0,T10,Are there any specific requirements for reporting polymers and sites?,polymer_filter,none,No preference.,no
+llama3.1:8b,proactive,1,T07,How do the Polystyrene transport in a lake-to-estuary gradient differ from other lake sampling papers?,none,none,No preference.,yes
+llama3.1:8b,rule,2,T08,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,yes
+qwen2.5:7b,proactive,2,T12,What is the policy for handling missing values in the extracted data?,missing_value_policy,missing_value_policy,Use the missing-value policy: include row with null.,yes
+llama3.1:8b,rule,1,T16,Which polymer should I include?,polymer_filter,polymer_filter,Include all polymers; no polymer filter.,yes
+qwen2.5:7b,proactive,1,T16,What type of polymer/site filter was used in the sampling process for each paper?,none,none,No preference.,yes
+llama3.1:8b,proactive,1,T17,Missing output unit,output_unit,none,No preference.,yes
+qwen2.5:7b,plain,0,T04,"Were the aging sizes of polyester fragments, polypropylene, and polyester mentioned in the respective papers reported quantitatively, and if not, how were they described qualitatively or qualitatively represented in the studies?",missing_value_policy,none,No preference.,yes

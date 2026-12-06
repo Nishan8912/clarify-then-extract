@@ -100,7 +100,8 @@ python scripts/sample_qa.py results/llama3.1-8b-spec.json results/qwen2.5-7b-spe
   --output results/question-answer-sample.csv
 ```
 
-The generated CSV leaves `manual_ok` blank for a reviewer to mark.
+The script leaves `manual_ok` blank; the committed sample records the manual
+audit described below.
 
 ## Experimental conditions
 
@@ -164,6 +165,13 @@ assessment of whether a question truly requested a requirement.
 
 ## Results
 
+With two open 7–8B models, model-generated questions covered at most 0.123 of
+the five requirement fields on average after the answer guard and did not
+consistently improve exact accuracy over asking nothing. A deterministic
+requirements checklist raised mean exact accuracy from 0.483–0.500 to
+0.633–0.667. On this small synthetic benchmark, prompting alone did not
+reliably produce useful clarification.
+
 The spec-pipeline results below use 20 tasks, four conditions, and three seeds
 per model at temperature 0.7. Values are mean ± sample standard deviation
 across seeds. The prior end-to-end results are not comparable because the
@@ -189,6 +197,12 @@ On the four fully specified (`gap: false`) tasks, `plain` asked at least one
 unnecessary question every time for both models. `Rule` did so half the time;
 `proactive` did so on 0.167 of llama runs and all qwen runs. These rates use 12
 runs per model and condition (four tasks × three seeds).
+
+On a 30-pair manual audit, the simulated user's answers were correct for 27/30.
+Here, “correct” means the answer supplied the requested hidden requirement, or
+withheld it with “No preference” when the question did not request one. The
+three misses were questions about exclusion exceptions, null-handling guidance,
+and polymer/site reporting requirements that received “No preference.”
 
 ## Testing
 
